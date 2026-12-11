@@ -1,0 +1,8 @@
+vendor/
+vendor-dev/
+build/
+__pycache__/
+*.env
+config.json
+*.tspl
+*.png

@@ -1,0 +1,30 @@
+[Unit]
+Description=Munbyn RW403B BLE print bridge (TSPL on 127.0.0.1:9100 -> Bluetooth LE)
+Documentation=file://@REPO@/linux/README.md
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@REPO@
+# Config: @HOME@/.config/munbyn-print/config.json (upstream's default path)
+Environment=PYTHONPATH=@REPO@/linux/vendor:@REPO@
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 @REPO@/linux/linux_bridge.py
+Restart=on-failure
+RestartSec=5
+# close() cancels a running job (CANCELPRINTING) and waits up to ~20 s.
+TimeoutStopSec=30
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,29 @@
+[Unit]
+Description=Munbyn RW403B bridge health -> Home Assistant (MQTT discovery)
+Documentation=file://@REPO@/linux/README.md
+After=network-online.target munbyn-ble-bridge.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@REPO@
+Environment=PYTHONPATH=@REPO@/linux/vendor
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=@HOME@/.config/munbyn-print/mqtt.env
+ExecStart=/usr/bin/python3 @REPO@/linux/ha_health.py
+Restart=always
+RestartSec=15
+StateDirectory=munbyn-ha-health
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

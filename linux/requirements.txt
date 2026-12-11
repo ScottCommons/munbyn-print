@@ -1,0 +1,7 @@
+# Install with: pip install --target linux/vendor -r linux/requirements.txt
+# (Ubuntu's system Python has no venv module by default; --target avoids needing it.)
+bleak==1.1.1          # what upstream pins; works with BlueZ 5.72
+heatshrink2==0.14.0   # image compression the printer expects
+Pillow>=10.0.0
+pyusb>=1.2.1         # imported by upstream's Bluetooth code (shared error types); USB itself is unused
+paho-mqtt==2.2.0      # only for ha_health.py

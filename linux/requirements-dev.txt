@@ -1,0 +1,3 @@
+# pip install --target linux/vendor-dev -r linux/requirements-dev.txt
+pytest>=8
+pytest-timeout>=2

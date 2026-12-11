@@ -1,0 +1,6 @@
+{
+  "ble_address": "AA:BB:CC:DD:EE:FF",
+  "ble_bridge_port": 9100,
+  "ble_feed_scale": 1.0,
+  "ble_hold_seconds": 600
+}
